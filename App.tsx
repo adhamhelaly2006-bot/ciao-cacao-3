@@ -10,8 +10,11 @@ import FloatingCart from './components/FloatingCart';
 import CartModal from './components/CartModal';
 import AddItemModal from './components/AddItemModal';
 
+type Theme = 'light' | 'dark';
+
 const App: React.FC = () => {
   const [language, setLanguage] = useState<Language>('ar');
+  const [theme, setTheme] = useState<Theme>('light');
   const [cart, setCart] = useState<MenuItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string>(MENU_DATA[0]?.id || '');
@@ -20,6 +23,27 @@ const App: React.FC = () => {
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
   const navLinkRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const navContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const storedTheme = localStorage.getItem('theme') as Theme;
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialTheme = storedTheme || (systemPrefersDark ? 'dark' : 'light');
+    setTheme(initialTheme);
+  }, []);
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
+  };
 
   const t = useCallback((key: keyof typeof translations['ar'], vars: Record<string, string | number> = {}) => {
     let str = translations[language][key] || key;
@@ -121,11 +145,13 @@ const App: React.FC = () => {
   }, [activeCategory]);
   
   return (
-    <div className="max-w-md mx-auto bg-white shadow-lg min-h-screen">
+    <div className="max-w-md mx-auto bg-white dark:bg-slate-900 shadow-lg min-h-screen">
       <Header 
         language={language}
         onToggleLanguage={() => setLanguage(lang => lang === 'ar' ? 'en' : 'ar')}
         t={t}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
       <CategoryNav
         categories={MENU_DATA}

@@ -14,12 +14,12 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({ item, onItemSelect, languag
   return (
     <div className="py-4">
       <div className="flex items-end">
-        <h3 className="font-bold text-gray-800 text-lg">{item.name[language]}</h3>
-        <span className="flex-grow border-b-2 border-dotted border-gray-300 mx-4 mb-1"></span>
+        <h3 className="font-bold text-gray-800 dark:text-gray-100 text-lg">{item.name[language]}</h3>
+        <span className="flex-grow border-b-2 border-dotted border-gray-300 dark:border-gray-600 mx-4 mb-1"></span>
         <p className="font-bold text-primary text-xl whitespace-nowrap">{item.price} {t('currency')}</p>
       </div>
       {item.description && (
-        <p className="text-sm text-gray-500 mt-1">{item.description[language]}</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{item.description[language]}</p>
       )}
       <div className="flex justify-end mt-2">
         <button

@@ -14,7 +14,7 @@ interface CategoryNavProps {
 
 const CategoryNav: React.FC<CategoryNavProps> = ({ categories, activeCategory, onCategoryClick, navLinkRefs, navContainerRef, language }) => {
   return (
-    <nav ref={navContainerRef} className="sticky top-0 z-10 bg-[#f8f9fa] shadow-sm">
+    <nav ref={navContainerRef} className="sticky top-0 z-10 bg-[#f8f9fa] dark:bg-slate-800 shadow-sm dark:shadow-md dark:shadow-slate-700/50">
       <div className="flex space-x-4 overflow-x-auto p-4 no-scrollbar">
         {categories.map((category) => (
           <button
@@ -24,7 +24,7 @@ const CategoryNav: React.FC<CategoryNavProps> = ({ categories, activeCategory, o
             className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition-colors duration-300 ${
               activeCategory === category.id
                 ? 'bg-primary text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                : 'bg-white dark:bg-slate-700 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-600'
             }`}
           >
             {category.name[language]}
